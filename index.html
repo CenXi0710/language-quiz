@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>乘车出行 · 德语词汇练习</title>
+<style>
+  *{box-sizing:border-box;}
+  [hidden]{display:none !important;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:#f2f5fa;
+    color:#1f2933;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .app{max-width:640px;margin:0 auto;padding:16px 14px 130px;}
+
+  /* 头部 */
+  .header{
+    background:linear-gradient(135deg,#2563eb,#4f8cf7);
+    color:#fff;
+    border-radius:18px;
+    padding:18px;
+    margin-bottom:14px;
+    box-shadow:0 6px 18px rgba(37,99,235,.25);
+  }
+  .header h1{margin:0 0 8px;font-size:20px;letter-spacing:.5px;font-weight:700;}
+  .goal{margin:0;font-size:13.5px;line-height:1.75;opacity:.97;}
+  .goal em{font-style:normal;font-weight:700;background:rgba(255,255,255,.24);padding:1px 5px;border-radius:5px;}
+
+  /* 进度 */
+  .bar{
+    background:#fff;
+    border-radius:14px;
+    padding:12px 14px;
+    margin-bottom:14px;
+    box-shadow:0 2px 8px rgba(15,23,42,.06);
+  }
+  .bar-text{font-size:13.5px;color:#475569;margin-bottom:8px;font-weight:700;}
+  .bar-track{height:8px;background:#e6ecf5;border-radius:99px;overflow:hidden;}
+  .bar-fill{
+    height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#2563eb,#60a5fa);
+    transition:width .35s ease;
+  }
+
+  /* 题卡 */
+  .card{
+    background:#fff;
+    border-radius:16px;
+    padding:16px 15px;
+    margin-bottom:14px;
+    box-shadow:0 2px 10px rgba(15,23,42,.06);
+  }
+  .q-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+  .q-num{font-size:13px;font-weight:700;color:#2563eb;background:#e8f0fe;padding:3px 10px;border-radius:99px;}
+  .q-tag{font-size:12px;color:#64748b;background:#f1f5f9;padding:3px 10px;border-radius:99px;}
+  .q-text{margin:0 0 14px;font-size:16px;line-height:1.7;color:#1e293b;}
+
+  /* 选项 */
+  .options{display:flex;flex-direction:column;gap:9px;}
+  .option{
+    display:flex;align-items:center;gap:10px;
+    width:100%;text-align:left;
+    padding:12px 13px;
+    border:1.5px solid #e2e8f0;
+    border-radius:12px;
+    background:#fff;
+    font-size:15.5px;line-height:1.5;
+    color:#1e293b;
+    cursor:pointer;
+    font-family:inherit;
+    transition:border-color .15s,background .15s,box-shadow .15s;
+  }
+  .option:active{background:#f8fafc;}
+  .letter{
+    flex:0 0 auto;
+    width:24px;height:24px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;
+    background:#eef2f7;color:#64748b;
+    font-size:13px;font-weight:700;
+  }
+  .opt-text{flex:1;}
+  .mark{margin-left:auto;font-weight:700;font-size:16px;}
+
+  .option.selected{border-color:#2563eb;background:#eef4ff;box-shadow:0 0 0 2px rgba(37,99,235,.12);}
+  .option.selected .letter{background:#2563eb;color:#fff;}
+
+  .option.correct{border-color:#16a34a;background:#e9f8ef;}
+  .option.correct .letter{background:#16a34a;color:#fff;}
+  .option.correct .mark{color:#16a34a;}
+
+  .option.wrong{border-color:#dc2626;background:#fdecec;}
+  .option.wrong .letter{background:#dc2626;color:#fff;}
+  .option.wrong .mark{color:#dc2626;}
+
+  /* 解析 */
+  .feedback{margin-top:14px;padding-top:12px;border-top:1px dashed #e2e8f0;}
+  .fb-row{display:flex;gap:8px;font-size:14px;margin-bottom:4px;}
+  .fb-label{flex:0 0 66px;color:#64748b;}
+  .fb-val{flex:1;color:#1e293b;font-weight:600;word-break:break-word;}
+  .fb-list{list-style:none;margin:10px 0 0;padding:0;}
+  .fb-list li{
+    font-size:13.5px;line-height:1.7;
+    padding:8px 11px;border-radius:9px;margin-bottom:6px;
+    color:#334155;word-break:break-word;
+  }
+  .fb-list li.ok{background:#e9f8ef;color:#14532d;}
+  .fb-list li.no{background:#f8fafc;color:#475569;}
+  .fb-list b{font-weight:700;}
+
+  /* 结果 */
+  .result{
+    background:#fff;border-radius:16px;padding:18px 16px;margin-bottom:14px;
+    text-align:center;box-shadow:0 2px 10px rgba(15,23,42,.06);
+    border:1.5px solid #e2e8f0;
+  }
+  .score{font-size:18px;font-weight:700;color:#1e293b;}
+  .score strong{color:#2563eb;font-size:30px;vertical-align:-2px;}
+  .score-sub{font-size:13px;color:#64748b;margin-top:6px;}
+
+  /* 按钮 */
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:6px;}
+  .btn{
+    font-family:inherit;font-size:16px;font-weight:700;
+    padding:14px 16px;border-radius:14px;border:none;
+    cursor:pointer;transition:transform .1s,background .15s;
+  }
+  .btn:active{transform:scale(.985);}
+  .btn.primary{background:#2563eb;color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.3);}
+  .btn.ghost{background:#fff;color:#2563eb;border:1.5px solid #bfdbfe;}
+
+  /* 底部提示 */
+  .tip{
+    position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+    width:calc(100% - 32px);max-width:480px;
+    background:#1f2933;color:#fff;
+    padding:12px 16px;border-radius:12px;
+    font-size:14px;text-align:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.22);
+    z-index:50;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <h1>🚌 乘车出行 · 德语词汇练习</h1>
+    <p class="goal"><strong>学习目标：</strong>在乘车出行的情境中，能正确选用 <em>einsteigen</em>（上车）、<em>umsteigen</em>（换乘）、<em>aussteigen</em>（下车）。</p>
+  </header>
+
+  <div class="bar">
+    <div class="bar-text" id="barText">已答 0 / 5</div>
+    <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+  </div>
+
+  <main id="quiz"></main>
+
+  <div id="result" class="result" hidden></div>
+
+  <div class="actions">
+    <button class="btn primary" id="btnSubmit" type="button">交卷</button>
+    <button class="btn ghost" id="btnWrong" type="button" hidden>只练错题</button>
+    <button class="btn ghost" id="btnRedo" type="button" hidden>全部重做</button>
+  </div>
+
+</div>
+
+<div class="tip" id="tip" role="alert" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= 题库 ================= */
+  var QUESTIONS = [
+    {
+      tag: '理解',
+      prompt: 'An der Haltestelle steht ein Bus. Die Tür ist offen. Ich möchte mitfahren.',
+      options: [
+        'Ich steige aus dem Bus aus.',
+        'Ich steige in den Bus ein.',
+        'Ich steige in den Bus um.',
+        'Ich steige in dem Bus ein.'
+      ],
+      answer: 1,
+      analysis: [
+        'aussteigen 是“下车”，方向朝交通工具外面走，和“我想坐车”矛盾。',
+        'einsteigen 是“上车”，方向朝交通工具里面去，用 in + 第四格：in den Bus。车停着、门开着、我想坐车，正是要上车。',
+        'umsteigen 是“换乘”，必须同时涉及两种交通工具；这里只出现了一辆公交车。',
+        'einsteigen 表示方向，必须用 in + 第四格（in den Bus），不能用第三格 in dem Bus。'
+      ]
+    },
+    {
+      tag: '理解',
+      prompt: 'Ich fahre mit der U-Bahn zum Hauptbahnhof. Dort nehme ich die S-Bahn nach Hause. Was mache ich am Hauptbahnhof?',
+      options: [
+        'Ich steige ein.',
+        'Ich steige aus.',
+        'Ich steige um.',
+        'Ich bleibe in der U-Bahn.'
+      ],
+      answer: 2,
+      analysis: [
+        'einsteigen 只说“上某辆车”，说不出从 U-Bahn 换到 S-Bahn 这个换车过程。',
+        'aussteigen 只说“下车”，但后半句还有“再坐 S-Bahn 回家”，光下车不够。',
+        '先坐 U-Bahn，再在中央火车站换乘 S-Bahn，正是 umsteigen（换乘）：Ich steige am Hauptbahnhof um.',
+        '如果留在 U-Bahn 里，就坐不上回家的 S-Bahn，和后半句矛盾。'
+      ]
+    },
+    {
+      tag: '情境辨析',
+      prompt: 'Ich fahre mit dem Bus zur Arbeit. Der Bus hält direkt vor meiner Firma. Ich muss dort ____.',
+      options: [
+        'aussteigen',
+        'einsteigen',
+        'umsteigen',
+        'weiterfahren'
+      ],
+      answer: 0,
+      analysis: [
+        '车正好停在我公司门口，说明到站了，要下车：Ich muss dort aussteigen.',
+        'einsteigen 是“上车”，可我本来就在车里。',
+        'umsteigen 是“换乘”，语境里没有第二种交通工具。',
+        'weiterfahren 是“继续坐下去”，会坐过站，不符合“在公司门口下车”的目的。'
+      ]
+    },
+    {
+      tag: '情境辨析',
+      prompt: 'Ich fahre mit der U-Bahn. An der Station „Marktplatz“ nehme ich den Bus weiter. Ich ____ an der Station „Marktplatz“ ____.',
+      options: [
+        'steige ... ein',
+        'steige ... aus',
+        'fahre ... ein',
+        'steige ... um'
+      ],
+      answer: 3,
+      analysis: [
+        'einsteigen 只表示“上某辆车”，说不清从 U-Bahn 换到 Bus 的过程；而且 einsteigen 后面要接 in + 第四格。',
+        'aussteigen 只表示“下车”，缺少“再换乘 Bus”这一层意思。',
+        'fahren 和 ein 不能搭配成表示“上车”的动词；einfahren 是“驶入”。',
+        '从 U-Bahn 换到 Bus，正是 umsteigen：Ich steige an der Station „Marktplatz“ um.'
+      ]
+    },
+    {
+      tag: '迁移运用',
+      prompt: 'Im Zug nach Hamburg sagt der Schaffner: „Nächste Station: Hamburg-Harburg.“ Ich fahre aber bis Hamburg-Hauptbahnhof. In Harburg ____ ich nicht ____.',
+      options: [
+        'steige ... aus',
+        'steige ... ein',
+        'steige ... um',
+        'fahre ... aus'
+      ],
+      answer: 0,
+      analysis: [
+        '我的终点是 Hamburg-Hauptbahnhof，所以在 Harburg 还不用下车：Ich steige in Harburg nicht aus.',
+        'einsteigen 是“上车”，可我一直待在车上。',
+        'umsteigen 是“换乘”，但题干没有说要换另一趟车。',
+        'fahren 和 aus 不能搭配成表示“下车”的动词；ausfahren 是“驶出”。'
+      ]
+    }
+  ];
+
+  var LETTERS = ['A', 'B', 'C', 'D'];
+
+  /* ================= 状态 ================= */
+  var questions = QUESTIONS.slice();
+  var answers = new Array(questions.length).fill(null);
+  var submitted = false;
+  var score = 0;
+  var tipTimer = null;
+
+  /* ================= DOM ================= */
+  var quizEl = document.getElementById('quiz');
+  var resultEl = document.getElementById('result');
+  var barText = document.getElementById('barText');
+  var barFill = document.getElementById('barFill');
+  var btnSubmit = document.getElementById('btnSubmit');
+  var btnWrong = document.getElementById('btnWrong');
+  var btnRedo = document.getElementById('btnRedo');
+  var tipEl = document.getElementById('tip');
+
+  /* ================= 渲染 ================= */
+  function renderAll() {
+    quizEl.innerHTML = '';
+
+    questions.forEach(function (q, idx) {
+      var card = document.createElement('section');
+      card.className = 'card';
+      card.id = 'card-' + idx;
+
+      var head = document.createElement('div');
+      head.className = 'q-head';
+      var numSpan = document.createElement('span');
+      numSpan.className = 'q-num';
+      numSpan.textContent = '第 ' + (idx + 1) + ' 题';
+      var tagSpan = document.createElement('span');
+      tagSpan.className = 'q-tag';
+      tagSpan.textContent = q.tag;
+      head.appendChild(numSpan);
+      head.appendChild(tagSpan);
+
+      var p = document.createElement('p');
+      p.className = 'q-text';
+      p.textContent = q.prompt;
+
+      var opts = document.createElement('div');
+      opts.className = 'options';
+
+      q.options.forEach(function (text, oi) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option';
+        btn.dataset.o = String(oi);
+
+        var letter = document.createElement('span');
+        letter.className = 'letter';
+        letter.textContent = LETTERS[oi];
+
+        var optText = document.createElement('span');
+        optText.className = 'opt-text';
+        optText.textContent = text;
+
+        btn.appendChild(letter);
+        btn.appendChild(optText);
+
+        btn.addEventListener('click', function () {
+          choose(idx, oi);
+        });
+
+        opts.appendChild(btn);
+      });
+
+      var fb = document.createElement('div');
+      fb.className = 'feedback';
+      fb.hidden = true;
+
+      card.appendChild(head);
+      card.appendChild(p);
+      card.appendChild(opts);
+      card.appendChild(fb);
+      quizEl.appendChild(card);
+    });
+  }
+
+  function updateProgress() {
+    var total = questions.length;
+    var done = answers.filter(function (a) { return a !== null; }).length;
+
+    if (submitted) {
+      barText.textContent = '答对 ' + score + ' / ' + total;
+      barFill.style.width = (total > 0 ? (score / total) * 100 : 0) + '%';
+    } else {
+      barText.textContent = '已答 ' + done + ' / ' + total;
+      barFill.style.width = (total > 0 ? (done / total) * 100 : 0) + '%';
+    }
+  }
+
+  /* ================= 作答 ================= */
+  function choose(qIdx, oIdx) {
+    if (submitted) return;
+    answers[qIdx] = oIdx;
+
+    var card = document.getElementById('card-' + qIdx);
+    if (card) {
+      var btns = card.querySelectorAll('.option');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        b.classList.toggle('selected', Number(b.dataset.o) === oIdx);
+      }
+    }
+
+    hideTip();
+    updateProgress();
+  }
+
+  /* ================= 提示 ================= */
+  function showTip(msg) {
+    tipEl.textContent = msg;
+    tipEl.hidden = false;
+    if (tipTimer) clearTimeout(tipTimer);
+    tipTimer = setTimeout(function () {
+      tipEl.hidden = true;
+    }, 5000);
+  }
+
+  function hideTip() {
+    if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; }
+    tipEl.hidden = true;
+  }
+
+  /* ================= 交卷 ================= */
+  function submit() {
+    if (submitted) return;
+
+    var missing = [];
+    for (var i = 0; i < answers.length; i++) {
+      if (answers[i] === null) missing.push(i + 1);
+    }
+
+    if (missing.length > 0) {
+      showTip('还有第 ' + missing.join('、') + ' 题没有作答，请先完成。');
+      var target = document.getElementById('card-' + (missing[0] - 1));
+      if (target && target.scrollIntoView) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
+
+    submitted = true;
+    score = 0;
+    for (var j = 0; j < questions.length; j++) {
+      if (answers[j] === questions[j].answer) score++;
+    }
+
+    gradeAll();
+    updateProgress();
+
+    btnSubmit.hidden = true;
+    btnRedo.hidden = false;
+    btnWrong.hidden = (score === questions.length);
+
+    showResult(score, questions.length);
+    hideTip();
+
+    if (resultEl.scrollIntoView) {
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function showResult(sc, total) {
+    resultEl.hidden = false;
+    resultEl.innerHTML = '';
+
+    var scoreLine = document.createElement('div');
+    scoreLine.className = 'score';
+    scoreLine.innerHTML = '本轮得分 <strong>' + sc + '</strong> / ' + total;
+
+    var sub = document.createElement('div');
+    sub.className = 'score-sub';
+    sub.textContent = (sc === total)
+      ? '每题 1 分，全部答对，太棒了！'
+      : '每题 1 分，请对照下面的解析看看错在哪里。';
+
+    resultEl.appendChild(scoreLine);
+    resultEl.appendChild(sub);
+  }
+
+  /* ================= 批改与解析 ================= */
+  function gradeAll() {
+    questions.forEach(function (q, idx) {
+      var card = document.getElementById('card-' + idx);
+      if (!card) return;
+
+      var chosen = answers[idx];
+      var btns = card.querySelectorAll('.option');
+
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        var oi = Number(b.dataset.o);
+        b.classList.remove('selected');
+
+        if (oi === q.answer) {
+          b.classList.add('correct');
+        } else if (oi === chosen) {
+          b.classList.add('wrong');
+        }
+
+        var mark = document.createElement('span');
+        mark.className = 'mark';
+        if (oi === q.answer) mark.textContent = '✓';
+        else if (oi === chosen) mark.textContent = '✗';
+        else mark.textContent = '';
+        b.appendChild(mark);
+      }
+
+      var fb = card.querySelector('.feedback');
+      fb.hidden = false;
+      fb.innerHTML = '';
+
+      var rows = [
+        { label: '你的选择', value: LETTERS[chosen] + '. ' + q.options[chosen] },
+        { label: '正确答案', value: LETTERS[q.answer] + '. ' + q.options[q.answer] }
+      ];
+
+      rows.forEach(function (r) {
+        var row = document.createElement('div');
+        row.className = 'fb-row';
+
+        var lab = document.createElement('span');
+        lab.className = 'fb-label';
+        lab.textContent = r.label;
+
+        var val = document.createElement('span');
+        val.className = 'fb-val';
+        val.textContent = r.value;
+
+        row.appendChild(lab);
+        row.appendChild(val);
+        fb.appendChild(row);
+      });
+
+      var list = document.createElement('ul');
+      list.className = 'fb-list';
+
+      q.options.forEach(function (opt, oi) {
+        var li = document.createElement('li');
+        li.className = (oi === q.answer) ? 'ok' : 'no';
+
+        var b = document.createElement('b');
+        b.textContent = LETTERS[oi] + '　';
+
+        var span = document.createElement('span');
+        span.textContent = (oi === q.answer ? '正确：' : '不合适：') + q.analysis[oi];
+
+        li.appendChild(b);
+        li.appendChild(span);
+        list.appendChild(li);
+      });
+
+      fb.appendChild(list);
+    });
+  }
+
+  /* ================= 轮次管理 ================= */
+  function startRound(list) {
+    questions = list.slice();
+    answers = new Array(questions.length).fill(null);
+    submitted = false;
+    score = 0;
+
+    resultEl.hidden = true;
+    resultEl.innerHTML = '';
+    btnSubmit.hidden = false;
+    btnWrong.hidden = true;
+    btnRedo.hidden = true;
+
+    hideTip();
+    renderAll();
+    updateProgress();
+
+    if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function practiceWrong() {
+    var wrongList = [];
+    for (var i = 0; i < questions.length; i++) {
+      if (answers[i] !== questions[i].answer) wrongList.push(questions[i]);
+    }
+    if (wrongList.length === 0) return;
+    startRound(wrongList);
+  }
+
+  function redoAll() {
+    startRound(QUESTIONS);
+  }
+
+  /* ================= 事件绑定 ================= */
+  btnSubmit.addEventListener('click', submit);
+  btnWrong.addEventListener('click', practiceWrong);
+  btnRedo.addEventListener('click', redoAll);
+
+  /* ================= 启动 ================= */
+  renderAll();
+  updateProgress();
+
+})();
+</script>
+</body>
+</html>
